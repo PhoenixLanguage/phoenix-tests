@@ -1,0 +1,62 @@
+module "me.felek.tests";
+
+using "me.felek.tests.MathTest";
+using "me.felek.tests.ComparisonTest";
+using "me.felek.tests.ConditionTest";
+using "me.felek.tests.ArrayTest";
+using "me.felek.tests.LoopTest";
+using "me.felek.tests.VariableTest";
+using "me.felek.tests.TypeTest";
+
+pub func main(args: Str[]) -> Void {
+    log("Int math", MathTest.testInt());
+    log("Float math", MathTest.testFloat());
+    log("Math priority", MathTest.testPriority());
+    log("Unary", MathTest.testUnary());
+    log("Increment/Decrement", MathTest.testIncDec());
+
+    log("Float comparison", ComparisonTest.testFloatComparison());
+    log("Int comparison", ComparisonTest.testIntComparison());
+    log("Null checks", ComparisonTest.nullCheck());
+    log("Logic AND", ComparisonTest.testAnd());
+    log("Logic OR", ComparisonTest.testOr());
+    log("Logic XOR", ComparisonTest.testXor());
+    log("Logic NOT", ComparisonTest.testNot());
+
+    log("IF", ConditionTest.testIf());
+    log("If-else", ConditionTest.testIfElse());
+    log("Flow if", ConditionTest.testFlowIf());
+    log("if without block", ConditionTest.testIfStmt());
+
+    log("while", LoopTest.testWhile());
+    log("do while", LoopTest.testDoWhile());
+    log("for", LoopTest.testFor());
+
+    log("Simple array", ArrayTest.testOneDimArray());
+    log("Multi dimensional array", ArrayTest.testMultiDimArray());
+    log("Array of user types", ArrayTest.testUserType());
+
+    log("main variable", VariableTest.testVariable());
+    log("compound operathors", VariableTest.testCompound());
+
+    log("Is", TypeTest.testIs());
+    log("As", TypeTest.testAs());
+}
+
+pub func log(name: Str, code: Int) {
+    const sb: StringBuilder = new StringBuilder();
+    if (code != 0) {
+        sb.append("\u001B[31m");
+        sb.append(" [ FAILED ] ");
+        sb.append(name);
+        sb.append(": ");
+        sb.append(code);
+        sb.append("\u001B[0m");
+    } else {
+        sb.append("\u001B[32m");
+        sb.append(" [ SUCCESS ] ");
+        sb.append(name);
+        sb.append("\u001B[0m");
+    }
+    System.out.println(sb.toString());
+}

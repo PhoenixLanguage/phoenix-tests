@@ -1,0 +1,53 @@
+module "me.felek.tests";
+
+
+pub func testVariable() -> Int {
+    var a: Int = 5;
+    if (a != 5) {
+        return 1;
+    }
+
+    if (!(a is Int)) {
+        return 2;
+    }
+
+    var b = 5.5;
+    if (b != 5.5) {
+        return 3;
+    }
+
+    if (!(b is Float)) {
+        return 4;
+    }
+
+    return 0;
+}
+
+pub func testCompound() -> Int {
+    var a: Int = 0;
+    if (a != 0) {
+        return 1;
+    }
+
+    a += 5;
+    if (a != 5) {
+        return 2;
+    }
+
+    a *= 12;//60
+    if (a != 60) {
+        return 3;
+    }
+
+    a /= 2;
+    if (a != 30) {
+        return 4;
+    }
+
+    a %= 9;
+    if (a != 3) {
+        return 5;
+    }
+
+    return 0;
+}

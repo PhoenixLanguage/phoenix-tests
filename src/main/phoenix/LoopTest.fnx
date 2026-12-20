@@ -1,0 +1,83 @@
+module "me.felek.tests";
+
+
+pub func testWhile() -> Int {
+    var counter: Int = 0;
+    while (false) {
+        counter+=10;
+    }
+
+    if (counter != 0) {
+        return 1;
+    }
+
+    while (counter < 5) {
+        counter++;
+    }
+
+    if (counter != 5) {
+        return 2;
+    }
+
+    counter = 0;
+    while (true) {
+        if (counter == 5) {
+            break;
+        }
+
+        counter++;
+    }
+
+    if (counter != 5) {
+        return 3;
+    }
+
+    return 0;
+}
+
+pub func testDoWhile() -> Int {
+    var counter: Int = 0;
+
+    do {
+        counter++;
+    } while(counter < 1);
+
+    if (counter != 1) {
+        return 1;
+    }
+    counter = 0;
+
+    do {
+        counter++;
+    } while (counter < 5);
+
+    if (counter != 5) {
+        return 2;
+    }
+
+    return 0;
+}
+
+pub func testFor() -> Int {
+    var counter = 0;
+    for(;;) {
+        if (counter == 10) {
+            break;
+        }
+        counter++;
+    }
+
+    if (counter != 10) {
+        return 1;
+    }
+
+    counter = 0;
+    for (; counter < 10;) {
+        counter++
+    }
+    if (counter != 10) {
+        return 2;
+    }
+
+    return 0;
+}
