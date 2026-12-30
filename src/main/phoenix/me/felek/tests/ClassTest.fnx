@@ -1,0 +1,55 @@
+module "me.felek.tests";
+
+loc class Counter {
+    loc var count: Int = 50;
+
+    pub func init(defaultCount: Int) {
+        count = defaultCount;
+    }
+
+    pub func getCount() -> Int {
+        return count;
+    }
+
+    pub func setCount(newCount: Int) {
+        count = newCount;
+    }
+}
+
+loc class Point {
+    pub var x: Int = 0;
+    pub var y: Int = 0;
+
+    pub func setPosition(nx: Int, ny: Int) {
+        x = nx;
+        y = ny;
+    }
+}
+
+pub func testClassWithConstructor() -> Int {
+    var counter: Counter = new Counter(20);
+    if (counter.getCount() != 20) {
+        return 1;
+    }
+
+    counter.setCount(500);
+    if (counter.getCount() != 500) {
+        return 2;
+    }
+
+    return 0;
+}
+
+pub func testClassWithoutConstructor() -> Int {
+    var point: Point = new Point();
+    if (point.x != 0 || point.y != 0) {
+        return 1;
+    }
+
+    point.setPosition(50, -50);
+    if (point.x != 50 || point.y != -50) {
+        return 2;
+    }
+
+    return 0;
+}

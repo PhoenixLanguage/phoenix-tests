@@ -8,6 +8,10 @@ using "me.felek.tests.LoopTest";
 using "me.felek.tests.VariableTest";
 using "me.felek.tests.TypeTest";
 using "me.felek.tests.StringTest";
+using "me.felek.tests.ClassTest";
+using "me.felek.tests.RecursionTest";
+using "me.felek.tests.ScopeTest";
+using "me.felek.tests.ModuleTest";
 
 pub func main(args: Str[]) -> Void {
     log("Int math", MathTest.testInt());
@@ -45,6 +49,17 @@ pub func main(args: Str[]) -> Void {
 
     log("String concatenation", StringTest.testConcatenation());
     log("Java string methods", StringTest.testJDKMethods());
+
+    log("Class with constructor", ClassTest.testClassWithConstructor());
+    log("Class without constructor", ClassTest.testClassWithoutConstructor());
+
+    log("Recursion factorial", RecursionTest.testFactorial());
+
+    log("Block scope", ScopeTest.testBlockScope());
+    log("4 blocks scope", ScopeTest.testALotBlocks());
+
+    log("Other function", ModuleTest.testOtherModuleFunction());
+    log("Other class", ModuleTest.testOtherModuleClass());
 }
 
 pub func log(name: Str, code: Int) {

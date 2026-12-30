@@ -1,0 +1,21 @@
+module "me.felek.tests";
+
+loc func factorial(num: Int) -> Int {
+    if (num == 0 || num == 1) {
+        return 1;
+    }
+
+    return num * factorial(num - 1);
+}
+
+pub func testFactorial() -> Int {
+    if (factorial(5) != 120) {
+        return 1;
+    }
+
+    if (factorial(12) != 479001600) {
+        return 2;
+    }
+
+    return 0;
+}

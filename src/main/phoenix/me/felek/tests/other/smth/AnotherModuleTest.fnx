@@ -1,0 +1,21 @@
+module "me.felek.test.other.smth";
+
+pub class Calculator {
+    pub var value: Int = 0;
+
+    pub func init(v: Int) {
+        value = v;
+    }
+
+    pub func add(v: Int) {
+        value += v;
+    }
+
+    pub func sub(v: Int) {
+        value -= v;
+    }
+}
+
+pub func add(v1: Int, v2: Int) -> Int {
+    return v1 + v2;
+}
