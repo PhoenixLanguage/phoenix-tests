@@ -7,6 +7,7 @@ using "me.felek.tests.ArrayTest";
 using "me.felek.tests.LoopTest";
 using "me.felek.tests.VariableTest";
 using "me.felek.tests.TypeTest";
+using "me.felek.tests.StringTest";
 
 pub func main(args: Str[]) -> Void {
     log("Int math", MathTest.testInt());
@@ -41,6 +42,9 @@ pub func main(args: Str[]) -> Void {
 
     log("Is", TypeTest.testIs());
     log("As", TypeTest.testAs());
+
+    log("String concatenation", StringTest.testConcatenation());
+    log("Java string methods", StringTest.testJDKMethods());
 }
 
 pub func log(name: Str, code: Int) {

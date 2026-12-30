@@ -1,0 +1,61 @@
+module "me.felek.tests";
+
+
+pub func testConcatenation() -> Int {
+    var a: Str = "Hello, " + "Phoenix";
+    if (!a.equals("Hello, Phoenix")) {
+        return 1;
+    }
+
+    var num: Int = 123;
+    if (!(("num=" + num).equals("num=123"))) {
+        return 2;
+    }
+
+    if (!(num + "!").equals("123!")) {
+        return 3;
+    }
+
+    return 0;
+}
+
+pub func testJDKMethods() -> Int {
+    var str: Str = "Hello!"
+    if (str.length() != 6) {
+        return 1;
+    }
+
+    if (!"   hi!   ".trim().equals("hi!")) {
+        return 2;
+    }
+
+    if (!str.substring(0, 5).equals("Hello")) {
+        return 3;
+    }
+
+    if (!"hi this is a message".split("\\s+")[1].equals("this")) {
+        return 4;
+    }
+
+    if (!str.toUpperCase().equals("HELLO!")) {
+        return 5;
+    }
+
+    if (!str.toLowerCase().equals("hello!")) {
+        return 6;
+    }
+
+    if (!str.startsWith("He")) {
+        return 7;
+    }
+
+    if (!str.endsWith("o!")) {
+        return 8;
+    }
+
+    if (!str.toUpperCase().equalsIgnoreCase(str.toLowerCase())) {
+        return 9;
+    }
+
+    return 0;
+}
