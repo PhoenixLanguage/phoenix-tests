@@ -52,6 +52,7 @@ pub func main(args: Str[]) -> Void {
 
     log("Class with constructor", ClassTest.testClassWithConstructor());
     log("Class without constructor", ClassTest.testClassWithoutConstructor());
+    log("Class with this", ClassTest.testClassWithThis());
 
     log("Recursion factorial", RecursionTest.testFactorial());
 

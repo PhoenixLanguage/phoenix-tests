@@ -26,6 +26,27 @@ loc class Point {
     }
 }
 
+loc class ThisTest {
+    loc var value: Int = 0;
+
+    pub func init(value: Int) {
+        this.value = value;
+    }
+
+    pub func get() -> Int {
+        return this.value;
+    }
+}
+
+pub func testClassWithThis() -> Int {
+    var instance: ThisTest = new ThisTest(15);
+    if (instance.get() != 15) {
+        return 1;
+    }
+
+    return 0;
+}
+
 pub func testClassWithConstructor() -> Int {
     var counter: Counter = new Counter(20);
     if (counter.getCount() != 20) {
